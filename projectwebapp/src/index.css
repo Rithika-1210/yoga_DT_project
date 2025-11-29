@@ -1,0 +1,228 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: #f7f8fb; /* light app background to match screenshot */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+html {
+  height: 100%;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Enhanced button styles */
+button {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  touch-action: manipulation;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Camera and video styles */
+video {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  border-radius: 12px;
+}
+
+.camera-container {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Mobile optimizations */
+@media (pointer: coarse) {
+  button {
+    min-height: 48px;
+    min-width: 48px;
+    font-size: 16px;
+    padding: 12px 20px;
+  }
+  
+  .camera-button {
+    min-height: 72px;
+    min-width: 72px;
+    border-radius: 50%;
+  }
+  
+  .capture-button {
+    min-height: 80px;
+    min-width: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+    border: 4px solid white;
+    box-shadow: 0 8px 20px rgba(238, 90, 36, 0.4);
+  }
+}
+
+/* Responsive design for mobile */
+@media (max-width: 768px) {
+  .mobile-container {
+    padding: 16px;
+    gap: 16px;
+  }
+  
+  .mobile-button {
+    font-size: 18px;
+    font-weight: 600;
+    padding: 16px 28px;
+    border-radius: 16px;
+    min-height: 56px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  }
+  
+  .camera-controls {
+    gap: 20px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    border-radius: 24px 24px 0 0;
+  }
+  
+  .status-message {
+    font-size: 16px;
+    font-weight: 500;
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+  }
+  
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+  }
+  
+  h2 {
+    font-size: 22px;
+    font-weight: 600;
+  }
+}
+
+/* Touch improvements */
+* {
+  touch-action: manipulation;
+}
+
+/* Loading and animations */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+.animate-pulse {
+  animation: pulse 2s infinite;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Gradient backgrounds */
+.gradient-primary {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+}
+
+/* Secondary gradient (green/teal) used in headers */
+.gradient-secondary {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+}
+
+/* Accent gradient (orange) for call-to-action like "Take Live Photo/Video" */
+.gradient-accent {
+  background: linear-gradient(135deg, #fb923c, #f97316);
+}
+
+.gradient-success {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.gradient-danger {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+.gradient-warning {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Card styles */
+.card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+}
+
+/* Upload option blocks look (big rounded with subtle inner shadow) */
+.upload-block {
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Large primary button style to mimic screenshot bar */
+.big-primary-bar {
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.35);
+}
+
+/* iOS Safari fixes */
+@supports (-webkit-appearance: none) {
+  .ios-fix {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+  }
+}
